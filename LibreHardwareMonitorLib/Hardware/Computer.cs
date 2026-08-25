@@ -24,6 +24,7 @@ using LibreHardwareMonitor.Hardware.Memory;
 using LibreHardwareMonitor.Hardware.Motherboard;
 using LibreHardwareMonitor.Hardware.Network;
 using LibreHardwareMonitor.Hardware.PowerMonitor;
+using LibreHardwareMonitor.Hardware.Psu.CoolerMaster;
 using LibreHardwareMonitor.Hardware.Psu.Corsair;
 using LibreHardwareMonitor.Hardware.Psu.Msi;
 using LibreHardwareMonitor.Hardware.Storage;
@@ -278,11 +279,13 @@ public class Computer : IComputer
             {
                 if (value)
                 {
+                    Add(new CoolerMasterPsuGroup(_settings));
                     Add(new CorsairPsuGroup(_settings));
                     Add(new MsiPsuGroup(_settings));
                 }
                 else
                 {
+                    RemoveType<CoolerMasterPsuGroup>();
                     RemoveType<CorsairPsuGroup>();
                     RemoveType<MsiPsuGroup>();
                 }
@@ -565,6 +568,7 @@ public class Computer : IComputer
 
         if (_psuEnabled)
         {
+            Add(new CoolerMasterPsuGroup(_settings));
             Add(new CorsairPsuGroup(_settings));
             Add(new MsiPsuGroup(_settings));
         }
